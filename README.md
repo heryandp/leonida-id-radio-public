@@ -48,7 +48,7 @@ Looking for Indonesian / regional language subtitles for GTA VI? Check out the c
 
 | Release | File | Size | SHA256 |
 | :--- | :--- | :--- | :--- |
-| **[v0.1.0-alpha (Pre-release)](https://github.com/heryandp/leonida-id-radio-public/releases/tag/v0.1.0-alpha)** | [`LeonidaIDRadio.elf`](https://github.com/heryandp/leonida-id-radio-public/releases/download/v0.1.0-alpha/LeonidaIDRadio.elf) | `646 KB` | `079f6578a332db14876ab32de5703940f14fe4fc48430b4e53fd18d1d8285232` |
+| **[v0.1.0-alpha (Pre-release)](https://github.com/heryandp/leonida-id-radio-public/releases/tag/v0.1.0-alpha)** | [`LeonidaIDRadio.elf`](https://github.com/heryandp/leonida-id-radio-public/releases/download/v0.1.0-alpha/LeonidaIDRadio.elf) | `645 KB` | `301009955582febd778fe22295ad5119232db8b71cd440f6672d0c6b7f5808ef` |
 
 ---
 
@@ -86,7 +86,8 @@ You can edit `/data/GTA6-ID/radio.txt` over FTP or add/delete stations directly 
 
 - **Format Support:** Supports **MP3** streams over **`http://`** and **`https://`** (TLS 1.2 max; TLS-1.3-only servers or AAC/HLS `.m3u8` streams are not supported yet).
 - **Wheel Label & Icon:** The unlocked hidden station slot currently appears on the Radio Wheel as `Thrillbilly` with a blank icon box; the active Indonesian station name is shown via PS5 notifications and the Mini Web UI.
-- **VI-Patch Radio Conflict:** Do not enable **VI-Patch Custom Radio (`inject` mode)** at the same time — both hook GTA VI's wave player (`0xA395598` / `0x8F6B9A0`). Compatible with `LeonidaID.elf` (`49661` vs `49662` lock ports).
+- **VI-Patch Radio Conflict:** Do not enable **VI-Patch Custom Radio (`inject` mode)** at the same time — both hook GTA VI's wave player (`0xA395598` / `0x8F6B9A0`). Compatible alongside **`LeonidaID v0.2.0beta`** (`49661` vs `49662` lock ports), **`LPZ-Framegen`**, and **`LeonidaLoader`** (non-overlapping `.bss` state and read-only pad polling).
+- **Cross-FW Safety & Boot Retry:** Uses `kernel_proc_copyout/in` + `kernel_mprotect` without hardcoded `vm_pmap` kernel struct offsets, and automatically retries hook installation up to 30 seconds if launched before GTA VI finishes booting.
 - **Upgrade Note:** If upgrading from an older local/test `radio.txt`, delete the old `radio.txt` file once so the 52-station default list regenerates.
 
 ---
