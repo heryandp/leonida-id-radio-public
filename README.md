@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/icon.png" alt="LeonidaID Radio Icon" width="180" />
+
 # LeonidaID Radio
 
 **Live Indonesian Internet Radio Streaming (`HTTP` & `HTTPS` MP3) for Grand Theft Auto VI on PS5**
@@ -46,7 +48,7 @@ Looking for Indonesian / regional language subtitles for GTA VI? Check out the c
 
 | Release | File | Size | SHA256 |
 | :--- | :--- | :--- | :--- |
-| **[v0.1.0-alpha (Pre-release)](https://github.com/heryandp/leonida-id-radio-public/releases/tag/v0.1.0-alpha)** | [`LeonidaIDRadio.elf`](https://github.com/heryandp/leonida-id-radio-public/releases/download/v0.1.0-alpha/LeonidaIDRadio.elf) | `306 KB` | `6709d0fe72b80f537b21bc3748c57e1e0ff0f46c036d3f8edc9b0ad79b1296d4` |
+| **[v0.1.0-alpha (Pre-release)](https://github.com/heryandp/leonida-id-radio-public/releases/tag/v0.1.0-alpha)** | [`LeonidaIDRadio.elf`](https://github.com/heryandp/leonida-id-radio-public/releases/download/v0.1.0-alpha/LeonidaIDRadio.elf) | `646 KB` | `079f6578a332db14876ab32de5703940f14fe4fc48430b4e53fd18d1d8285232` |
 
 ---
 
