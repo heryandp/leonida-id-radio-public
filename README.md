@@ -25,7 +25,7 @@ Tune into your vehicle radio in Leonida and listen to 52 curated Indonesian stat
 
 Looking for Indonesian / regional language subtitles for GTA VI? Check out the companion project: **[LeonidaID](https://github.com/heryandp/leonida-id-public)**.
 
-> **Early Alpha Prototype (`v0.1.0-alpha`):** Audio streaming, HTTPS TLS 1.2 decoding, and Web UI have been verified locally on Linux, and the PS5 ELF compiles cleanly. Real PS5 console runtime testing is in progress — feedback and bug reports are welcome.
+> **Early Alpha (`v0.1.0-alpha`):** Live audio streaming into GTA VI's in-game Radio Wheel (`Hardrock 87.6 FM Jakarta`), PS5 notifications, and the Mini Web UI have been **verified working on real PS5 hardware**. Compatibility and stability polish are ongoing — feedback and bug reports are welcome.
 
 ---
 
@@ -41,6 +41,29 @@ Looking for Indonesian / regional language subtitles for GTA VI? Check out the c
 | **On-Screen Popups** | Native PS5 notifications show Web UI IP on launch and active station changes |
 | **DNS Blocker Friendly** | Works seamlessly alongside [`drakmor/nanoDNS`](https://github.com/drakmor/nanoDNS) |
 | **Author** | `hax0rnesia` |
+
+---
+
+## Demo & Proof (Real PS5 Hardware)
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <strong>In-Game Radio Streaming Demo (PS5 Gameplay, 1m Clip)</strong><br />
+      <a href="https://github.com/heryandp/leonida-id-radio-public/releases/download/v0.1.0-alpha/demo_radio.mp4">
+        <img src="assets/demo_thumb.jpg" alt="LeonidaID Radio PS5 In-Game Demo" />
+      </a><br />
+      <a href="https://github.com/heryandp/leonida-id-radio-public/releases/download/v0.1.0-alpha/demo_radio.mp4">Download / Watch <code>demo_radio.mp4</code></a> · <a href="assets/demo_radio.mp4">Repo Video File</a>
+    </td>
+    <td align="center" width="50%">
+      <strong>Mini Web UI (<code>http://&lt;PS5-IP&gt;:9095</code>)</strong><br />
+      <a href="assets/webui_screenshot.png">
+        <img src="assets/webui_screenshot.png" alt="LeonidaID Radio Web UI Screenshot" />
+      </a><br />
+      <em>Live streaming Hardrock 87.6 FM Jakarta (52 Indonesian stations ready)</em>
+    </td>
+  </tr>
+</table>
 
 ---
 
