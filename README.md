@@ -71,14 +71,14 @@ Looking for Indonesian / regional language subtitles for GTA VI? Check out the c
 
 | Release | File | Size | SHA256 |
 | :--- | :--- | :--- | :--- |
-| **[v0.1.0-alpha (Pre-release)](https://github.com/heryandp/leonida-id-radio-public/releases/tag/v0.1.0-alpha)** | [`LeonidaIDRadio.elf`](https://github.com/heryandp/leonida-id-radio-public/releases/download/v0.1.0-alpha/LeonidaIDRadio.elf) | `645 KB` | `301009955582febd778fe22295ad5119232db8b71cd440f6672d0c6b7f5808ef` |
+| **[v0.1.0-alpha (Pre-release)](https://github.com/heryandp/leonida-id-radio-public/releases/tag/v0.1.0-alpha)** | [`LeonidaIDRadio.elf`](https://github.com/heryandp/leonida-id-radio-public/releases/download/v0.1.0-alpha/LeonidaIDRadio.elf) | `645 KB` | `7d7ab21bda0d2e5aa65bc5a384fcd6a8e63896b3b2bece4adc06767e2555b7a4` |
 
 ---
 
 ## How to Install & Use
 
 1. Download **`LeonidaIDRadio.elf`** from [Releases](https://github.com/heryandp/leonida-id-radio-public/releases).
-2. Make sure your PS5 has internet routing for radio streams. If you use **`nanoDNS`** to block Sony telemetry (`*.playstation.com` / `*.playstation.net`), external radio streams continue to work automatically.
+2. Make sure your PS5 has internet routing for radio streams. If you use **`nanoDNS`** or a WebKit/blocker DNS (such as `45.56.67.85`), external radio domains automatically fall back to direct UDP DNS resolution (`1.1.1.1` / `8.8.8.8`) without modifying your PS5 DNS settings.
 3. Send `LeonidaIDRadio.elf` to your PS5 using any ELF loader (port `9021`) before or during GTA VI.
 4. Wait for the PS5 popup notification showing your Mini Web UI address:
    ```text
@@ -109,8 +109,9 @@ You can edit `/data/GTA6-ID/radio.txt` over FTP or add/delete stations directly 
 
 - **Format Support:** Supports **MP3** streams over **`http://`** and **`https://`** (TLS 1.2 max; TLS-1.3-only servers or AAC/HLS `.m3u8` streams are not supported yet).
 - **Wheel Label & Icon:** The unlocked hidden station slot currently appears on the Radio Wheel as `Thrillbilly` with a blank icon box; the active Indonesian station name is shown via PS5 notifications and the Mini Web UI.
-- **VI-Patch Radio Conflict:** Do not enable **VI-Patch Custom Radio (`inject` mode)** at the same time — both hook GTA VI's wave player (`0xA395598` / `0x8F6B9A0`). Compatible alongside **`LeonidaID v0.2.0beta`** (`49661` vs `49662` lock ports), **`LPZ-Framegen`**, and **`LeonidaLoader`** (non-overlapping `.bss` state and read-only pad polling).
-- **Cross-FW Safety & Boot Retry:** Uses `kernel_proc_copyout/in` + `kernel_mprotect` without hardcoded `vm_pmap` kernel struct offsets, and automatically retries hook installation up to 30 seconds if launched before GTA VI finishes booting.
+- **VI-Patch Radio Conflict:** Do not enable **VI-Patch Custom Radio (`inject` mode)** at the same time — both hook GTA VI's wave player (`0xA395598` / `0x8F6B9A0`). Compatible alongside **`LeonidaID v0.2.0`** (`49661` vs `49662` lock ports), **`LPZ-Framegen`**, and **`LeonidaLoader`** (non-overlapping `.bss` state and read-only pad polling).
+- **Direct DNS Fallback (`1.1.1.1` / `8.8.8.8`):** If the console's configured DNS (e.g. WebKit host DNS `45.56.67.85`) fails or sinkholes external hosts, radio domains resolve automatically via `1.1.1.1` → `8.8.8.8` while keeping Sony domains blocked on your PS5 DNS.
+- **Cross-FW Safety & Boot Retry:** Uses `kernel_proc_copyout/in` + `kernel_mprotect` without hardcoded `vm_pmap` kernel struct offsets, automatically retries hook installation up to 30 seconds on game boot, and caps `.bss` rewrite retries in `radio.log`.
 - **Upgrade Note:** If upgrading from an older local/test `radio.txt`, delete the old `radio.txt` file once so the 52-station default list regenerates.
 
 ---
