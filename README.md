@@ -35,10 +35,10 @@ Looking for Indonesian / regional language subtitles for GTA VI? Check out the c
 | :--- | :--- |
 | **Game & Version** | Grand Theft Auto VI (`EP1004-PPSA38500_00`, v`01.002.001`) |
 | **Stations Included** | **52 Indonesian MP3 radio stations** (`HTTP` & `HTTPS` TLS 1.2) |
-| **Local / USB MP3s** | Scans `/data/GTA6-ID/music`, `/data/GTA6-ID/radio`, `/mnt/usb0..7/{music,radio}` (`[MP3]`, auto-advance) |
+| **Local / USB Audio** | Scans `/data/GTA6-ID/music`, `/data/GTA6-ID/radio`, `/mnt/usb0..7/{music,radio}` for `.mp3`, `.wav`, `.flac`, `.ogg` (auto-advance) |
 | **Custom Stations** | Add/remove `http://` or `https://` MP3 streams via Web UI or `/data/GTA6-ID/radio.txt` |
 | **Custom Wheel Icon** | Unlocks the wheel slot with a custom **128x128 RGBA Radio Wheel icon** |
-| **Mini Web UI** | Mobile-friendly control panel at `http://<PS5-IP>:9095` (search, **Rescan MP3**, play/pause, volume, add URL) |
+| **Mini Web UI** | Mobile-friendly control panel at `http://<PS5-IP>:9095` (`Radio Online \| Musik Lokal`, search, **Rescan Musik**, play/pause, volume, add URL) |
 | **On-Screen Popups** | Native PS5 notifications show Web UI IP on launch and active station/track changes |
 | **Compatibility** | Compatible with `LeonidaID`, `LeonidaLoader`, `LPZ-Framegen`, `ps-patch-system`, and `nanoDNS` |
 | **Author** | `hax0rnesia` |
@@ -72,23 +72,23 @@ Looking for Indonesian / regional language subtitles for GTA VI? Check out the c
 
 | Release | File | Size | SHA256 |
 | :--- | :--- | :--- | :--- |
-| **[v0.1.0-alpha (Pre-release)](https://github.com/heryandp/leonida-id-radio-public/releases/tag/v0.1.0-alpha)** | [`LeonidaIDRadio.elf`](https://github.com/heryandp/leonida-id-radio-public/releases/download/v0.1.0-alpha/LeonidaIDRadio.elf) | `726 KB` | `9e998dc09ea31785c0a6cfc05c436dfbdff175c423c22ed988bfecb01c2bfd0c` |
+| **[v0.1.0-alpha (Pre-release)](https://github.com/heryandp/leonida-id-radio-public/releases/tag/v0.1.0-alpha)** | [`LeonidaIDRadio.elf`](https://github.com/heryandp/leonida-id-radio-public/releases/download/v0.1.0-alpha/LeonidaIDRadio.elf) | `934 KB` | `6ea33cc6e95dcba45f666c0ee88c0be022868c19251f5b5058478942ec5b9bd2` |
 
 ---
 
 ## How to Install & Use
 
 1. Download **`LeonidaIDRadio.elf`** from [Releases](https://github.com/heryandp/leonida-id-radio-public/releases).
-2. Make sure your PS5 has internet routing for radio streams (or copy `.mp3` files into `/data/GTA6-ID/music`, `/data/GTA6-ID/radio`, or `usb:/music`, `usb:/radio`). If you use **`nanoDNS`** or a WebKit/blocker DNS (such as `45.56.67.85`), external radio domains automatically fall back to direct UDP DNS resolution (`1.1.1.1` / `8.8.8.8`) without modifying your PS5 DNS settings.
+2. Make sure your PS5 has internet routing for radio streams (or copy `.mp3`, `.wav`, `.flac`, or `.ogg` files into `/data/GTA6-ID/music`, `/data/GTA6-ID/radio`, or `usb:/music`, `usb:/radio`). If you use **`nanoDNS`** or a WebKit/blocker DNS (such as `45.56.67.85`), external radio domains automatically fall back to direct UDP DNS resolution (`1.1.1.1` / `8.8.8.8`) without modifying your PS5 DNS settings.
 3. Send `LeonidaIDRadio.elf` to your PS5 using any ELF loader (port `9021`) before or during GTA VI.
 4. Wait for the PS5 popup notification showing your Mini Web UI address:
    ```text
    LeonidaID Radio aktif! UI: http://<PS5-IP>:9095
    ```
 5. In GTA VI, enter a vehicle, open the **Radio Wheel**, and select the custom station slot (showing the **LeonidaID Radio** icon).
-6. Switch between **Radio Online** and **Local / USB MP3** anytime:
-   - **PS5 Controller (while custom radio is tuned in):** **`L3 + D-Pad Up`** toggles **Radio <-> MP3** mode cleanly (remembering your last station/track in each mode); **`L3 + D-Pad Left`** / **`L3 + D-Pad Right`** steps within the active list.
-   - **Phone or PC Browser:** open **`http://<PS5-IP>:9095`**, switch between **`Radio Online`** and **`MP3 Lokal`** tabs (tap **Rescan MP3** after plugging a USB drive), search, or select any item directly. Local `[MP3]` playback auto-advances to the next track when finished.
+6. Switch between **Radio Online** and **Local / USB Audio** anytime:
+   - **PS5 Controller (while custom radio is tuned in):** **`L3 + D-Pad Up`** toggles **Radio <-> Musik Lokal** mode cleanly (remembering your last station/track in each mode); **`L3 + D-Pad Left`** / **`L3 + D-Pad Right`** steps within the active list.
+   - **Phone or PC Browser:** open **`http://<PS5-IP>:9095`**, switch between **`Radio Online`** and **`Musik Lokal`** tabs (tap **Rescan Musik** after plugging a USB drive), search, or select any item directly. Local track playback auto-advances to the next track when finished.
 
 ---
 
@@ -108,12 +108,12 @@ You can edit `/data/GTA6-ID/radio.txt` over FTP or add/delete stations directly 
 
 ## Known Limits & Compatibility
 
-- **Format Support:** Supports **MP3** files (local/USB) and **MP3** streams over **`http://`** and **`https://`** (TLS 1.2 max; TLS-1.3-only servers or AAC/HLS `.m3u8` streams are not supported yet).
+- **Format Support:** Supports **`.mp3`**, **`.wav`**, **`.flac`**, and **`.ogg` (Vorbis)** files (local/USB via `dr_mp3`, `dr_wav`, `dr_flac`, and `stb_vorbis`) and **MP3** streams over **`http://`** and **`https://`** (TLS 1.2 max; TLS-1.3-only servers or AAC/HLS `.m3u8` streams are not supported yet).
 - **Custom Radio Wheel Icon:** Creates a `128x128` RGBA UI texture via a brief one-shot hook at `0x1F6B340` (`0x8F69000..0x8F691CF`) and assigns it to donor row `0x914C61B6` (falls back cleanly to donor/blank icon if incompatible). Active station/track names still appear in PS5 notifications and the Mini Web UI.
 - **Long-Session & Mod Menu Stability:** Fixes 5–30 minute idle crashes and **`LeonidaLoader`** conflicts by replacing `kernel_mprotect` RWX mutations with `phys_rw` CR3+dmap writes (FW `1.00–13.60`), gating streaming/ring writes to active station playback, moving `HttpStream`/`drmp3` buffers off the thread stack, batching 2048-frame PCM writes, and re-detecting rebuilt radio objects.
-- **`ps-patch-system` & Mod Coexistence:** Waits 3 seconds after `eboot.bin` detection (`RVA_RADIO_OBJ != 0`) to clear `ps-patch-system`'s startup `SIGSTOP`/XML patching window and skips `GetText` (`0x2914920`) signature checks. Compatible alongside **`LeonidaID v0.2.0`** (`49661` vs `49662` lock ports), **`LPZ-Framegen`**, **`LeonidaLoader`**, and **`ps-patch-system`**. Do not enable **VI-Patch Custom Radio (`inject` mode)** simultaneously (`0xA395598` / `0x8F6B9A0` wave-player slot).
+- **`ps-patch-system` & Mod Coexistence:** Waits 3 seconds after `eboot.bin` detection (`RVA_RADIO_OBJ != 0`) to clear `ps-patch-system`'s startup `SIGSTOP`/XML patching window and skips `GetText` (`0x2914920`) signature checks. Compatible alongside **`LeonidaID v0.2.x`** (`49661` vs `49662` lock ports), **`LPZ-Framegen`**, **`LeonidaLoader`**, and **`ps-patch-system`**. Do not enable **VI-Patch Custom Radio (`inject` mode)** simultaneously (`0xA395598` / `0x8F6B9A0` wave-player slot).
 - **Direct DNS Fallback (`1.1.1.1` / `8.8.8.8`):** If the console's configured DNS (e.g. WebKit host DNS `45.56.67.85`) fails or sinkholes external hosts, radio domains resolve automatically via `1.1.1.1` → `8.8.8.8` while keeping Sony domains blocked on your PS5 DNS.
-- **Upgrade Note:** If upgrading from an older local/test `radio.txt`, delete the old `radio.txt` file once so the 52-station default list regenerates. Local/USB MP3s (`[MP3]`) are scanned dynamically at startup and on **Rescan MP3** without cluttering `radio.txt`.
+- **Upgrade Note:** If upgrading from an older local/test `radio.txt`, delete the old `radio.txt` file once so the 52-station default list regenerates. Local/USB audio files (`[MP3]`, `[WAV]`, `[FLAC]`, `[OGG]`) are scanned dynamically at startup and on **Rescan Musik** without cluttering `radio.txt`.
 
 ---
 
