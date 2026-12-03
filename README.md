@@ -72,7 +72,7 @@ Looking for Indonesian / regional language subtitles for GTA VI? Check out the c
 
 | Release | File | Size | SHA256 |
 | :--- | :--- | :--- | :--- |
-| **[v0.1.0-alpha (Pre-release)](https://github.com/heryandp/leonida-id-radio-public/releases/tag/v0.1.0-alpha)** | [`LeonidaIDRadio.elf`](https://github.com/heryandp/leonida-id-radio-public/releases/download/v0.1.0-alpha/LeonidaIDRadio.elf) | `726 KB` | `22a2669678e4183576d09455e73dc6baf1240d330e63cf09b1d3babdca7745cf` |
+| **[v0.1.0-alpha (Pre-release)](https://github.com/heryandp/leonida-id-radio-public/releases/tag/v0.1.0-alpha)** | [`LeonidaIDRadio.elf`](https://github.com/heryandp/leonida-id-radio-public/releases/download/v0.1.0-alpha/LeonidaIDRadio.elf) | `726 KB` | `9e998dc09ea31785c0a6cfc05c436dfbdff175c423c22ed988bfecb01c2bfd0c` |
 
 ---
 
@@ -86,9 +86,9 @@ Looking for Indonesian / regional language subtitles for GTA VI? Check out the c
    LeonidaID Radio aktif! UI: http://<PS5-IP>:9095
    ```
 5. In GTA VI, enter a vehicle, open the **Radio Wheel**, and select the custom station slot (showing the **LeonidaID Radio** icon).
-6. Switch between **Online Radio** and **Local / USB `[MP3]`** tracks anytime:
-   - **PS5 Controller (while custom radio is tuned in):** **`L3 + D-Pad Left`** (from station #1 wraps directly to the `[MP3]` track list) / **`L3 + D-Pad Right`** (steps forward past the 52 online stations into `[MP3]` tracks).
-   - **Phone or PC Browser:** open **`http://<PS5-IP>:9095`**, type `mp3` in the search box (or tap **Rescan MP3** after plugging a USB drive) and tap any station or `[MP3]` track directly. Local `[MP3]` playback automatically advances to the next MP3 track when finished.
+6. Switch between **Radio Online** and **Local / USB MP3** anytime:
+   - **PS5 Controller (while custom radio is tuned in):** **`L3 + D-Pad Up`** toggles **Radio <-> MP3** mode cleanly (remembering your last station/track in each mode); **`L3 + D-Pad Left`** / **`L3 + D-Pad Right`** steps within the active list.
+   - **Phone or PC Browser:** open **`http://<PS5-IP>:9095`**, switch between **`Radio Online`** and **`MP3 Lokal`** tabs (tap **Rescan MP3** after plugging a USB drive), search, or select any item directly. Local `[MP3]` playback auto-advances to the next track when finished.
 
 ---
 
