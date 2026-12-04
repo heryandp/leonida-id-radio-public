@@ -72,7 +72,7 @@ Looking for Indonesian / regional language subtitles for GTA VI? Check out the c
 
 | Release | File | Size | SHA256 |
 | :--- | :--- | :--- | :--- |
-| **[v0.1.0-alpha (Pre-release)](https://github.com/heryandp/leonida-id-radio-public/releases/tag/v0.1.0-alpha)** | [`LeonidaIDRadio.elf`](https://github.com/heryandp/leonida-id-radio-public/releases/download/v0.1.0-alpha/LeonidaIDRadio.elf) | `934 KB` | `90d8b6ed1ee9c6fab20072c5cc8d0ae90bc12fc2f9cfc83f2dbed0e31749c2d6` |
+| **[v0.1.0-alpha (Pre-release)](https://github.com/heryandp/leonida-id-radio-public/releases/tag/v0.1.0-alpha)** | [`LeonidaIDRadio.elf`](https://github.com/heryandp/leonida-id-radio-public/releases/download/v0.1.0-alpha/LeonidaIDRadio.elf) | `934 KB` | `8c738d469e19c9f940ce7b50264c877610837c27da4ea363ee476a085f66802c` |
 
 ---
 
@@ -109,7 +109,7 @@ You can edit `/data/GTA6-ID/radio.txt` over FTP or add/delete stations directly 
 ## Known Limits & Compatibility
 
 - **Format Support:** Supports **`.mp3`**, **`.wav`**, **`.flac`**, and **`.ogg` (Vorbis)** files (local/USB via `dr_mp3`, `dr_wav`, `dr_flac`, and `stb_vorbis`) and **MP3** streams over **`http://`** and **`https://`** (TLS 1.2 max; TLS-1.3-only servers or AAC/HLS `.m3u8` streams are not supported yet).
-- **Custom Radio Wheel Icon:** Creates a `128x128` RGBA UI texture via a brief one-shot hook at `0x1F6B340` (`0x8F69000..0x8F691CF`) and assigns it to donor row `0x914C61B6` (falls back cleanly to donor/blank icon if incompatible). Active station/track names still appear in PS5 notifications and the Mini Web UI.
+- **Custom Radio Wheel Icon & Save-Load Crash Fix (`#135`):** Creates a `128x128` RGBA UI texture via a brief one-shot hook at `0x1F6B340` (`0x8F69000..0x8F691CF`) and assigns it to donor row `0x914C61B6` while unpaused (restoring the game's original texture while paused / on slot drop every 50 ms so loading a save never triggers a streaming allocator `SIGBUS` crash). Active station/track names still appear in PS5 notifications and the Mini Web UI.
 - **Long-Session & Mod Menu Stability:** Fixes 5–30 minute idle crashes and **`LeonidaLoader`** conflicts by replacing `kernel_mprotect` RWX mutations with `phys_rw` CR3+dmap writes (FW `1.00–13.60`), gating streaming/ring writes to active station playback, moving `HttpStream`/`drmp3` buffers off the thread stack, batching 2048-frame PCM writes, and re-detecting rebuilt radio objects.
 - **`ps-patch-system` & Mod Coexistence:** Waits 3 seconds after `eboot.bin` detection (`RVA_RADIO_OBJ != 0`) to clear `ps-patch-system`'s startup `SIGSTOP`/XML patching window and skips `GetText` (`0x2914920`) signature checks. Compatible alongside **`LeonidaID v0.2.x`** (`49661` vs `49662` lock ports), **`LPZ-Framegen`**, **`LeonidaLoader`**, and **`ps-patch-system`**. Do not enable **VI-Patch Custom Radio (`inject` mode)** simultaneously (`0xA395598` / `0x8F6B9A0` wave-player slot).
 - **Safe-Memory Conflict Protection:** Checks wave-player vtable, `.bss` state, and `.text` cave before patching and via ~2s runtime watchdog. If another mod conflicts or overwrites the cave, **LeonidaID Radio** restores hooks (`0xA395598` / `0x1F6B340`), cleanly stops Web UI/streamer threads with zero leak, displays a PS5 debug popup (`Cek /data/GTA6-ID/radio.log`), and exits only the `.elf` without crashing the game.
